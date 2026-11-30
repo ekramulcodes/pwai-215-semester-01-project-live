@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thank you – Ekramul Islam</title>
+  <meta property="og:title" content="Ekramul Islam – Front-End Developer">
+  <meta property="og:description" content="Fast, responsive websites with HTML5 and Tailwind CSS.">
+  <meta property="og:image" content="https://your-site.vercel.app/assets/images/avatar.svg">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <style type="text/tailwindcss">
+    @layer base {
+      html {
+        color-scheme: light dark;
+      }
+      body {
+        @apply bg-white font-sans text-slate-700 dark:bg-slate-950 dark:text-slate-300;
+      }
+      h1, h2, h3 {
+        @apply font-display font-semibold text-slate-900 dark:text-white;
+      }
+      th, td {
+        @apply py-2 pr-4 text-left;
+      }
+    }
+
+    @layer components {
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 0.75rem;
+        font-weight: 600;
+        transition: background-color 0.2s ease, transform 0.2s ease;
+      }
+      .btn-primary {
+        @apply btn bg-brand-600 text-white hover:-translate-y-0.5 hover:bg-brand-700 active:scale-95;
+      }
+      .card {
+        @apply rounded-2xl border border-slate-200 bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-xl dark:border-slate-800 dark:bg-slate-900;
+      }
+      .form-input {
+        @apply mt-1 block w-full rounded-xl border-slate-300 focus:border-brand-500 focus:ring-brand-500 dark:border-slate-700 dark:bg-slate-800 dark:text-white;
+      }
+      /* Red border only AFTER the user typed something wrong */
+      .form-input:user-invalid {
+        @apply border-red-500;
+      }
+    }
+
+    /* Respect users who turn off animations in their OS settings */
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="grid min-h-screen place-items-center px-4 text-center">
+    <div>
+      <p class="text-7xl" aria-hidden="true">✅</p>
+      <h1 class="mt-4 text-3xl">Thank you!</h1>
+      <p class="mt-2">Your message was sent. I will reply within 24 hours.</p>
+      <a href="index.html" class="btn-primary mt-8">Back to home</a>
+    </div>
+  </main>
+</body>
+</html>
